@@ -4,3 +4,7 @@ djangorestframework-simplejwt
 django-cors-headers
 django-debug-toolbar
 python-dotenv
+gunicorn
+dj-database-url
+psycopg2-binary
+whitenoise
