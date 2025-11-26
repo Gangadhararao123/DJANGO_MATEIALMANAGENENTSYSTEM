@@ -1,0 +1,54 @@
+{% extends "inventory/base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Dashboard</h1>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>Total resources</h5>
+            <h2>{{ total_resources }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>Low stock</h5>
+            <h2>{{ low_stock }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>Out of stock</h5>
+            <h2>{{ out_of_stock }}</h2>
+        </div>
+    </div>
+</div>
+
+<h3>Recent updates</h3>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Qty</th>
+            <th>Status</th>
+            <th>Updated</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for resource in recent %}
+        <tr>
+            <td><a href="{% url 'inventory:resource_detail' resource.id %}">{{ resource.name }}</a></td>
+            <td>{{ resource.category.name }}</td>
+            <td>{{ resource.quantity }}</td>
+            <td>{{ resource.get_status_display }}</td>
+            <td>{{ resource.last_updated }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

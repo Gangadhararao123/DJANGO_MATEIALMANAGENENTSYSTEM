@@ -1,0 +1,71 @@
+{% extends "inventory/base.html" %}
+{% block title %}Resources{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">Resources</h2>
+
+<!-- Add Resource Button (Admin Only) -->
+{% if user.role == "Admin" %}
+<a href="{% url 'inventory:resource_create' %}" class="btn btn-primary mb-3">
+    + Add Resource
+</a>
+{% endif %}
+
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Qty</th>
+            <th>Status</th>
+            <th style="width: 220px;">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for resource in resources %}
+        <tr>
+            <td>
+                <a href="{% url 'inventory:resource_detail' resource.id %}">
+                    {{ resource.name }}
+                </a>
+            </td>
+
+            <td>{{ resource.category.name }}</td>
+
+            <td>{{ resource.quantity }}</td>
+
+            <td>
+                {% if resource.status == "available" %}
+                    <span class="badge bg-success">Available</span>
+                {% elif resource.status == "low_stock" %}
+                    <span class="badge bg-warning text-dark">Low Stock</span>
+                {% elif resource.status == "out_of_stock" %}
+                    <span class="badge bg-danger">Out of Stock</span>
+                {% endif %}
+            </td>
+
+            <td>
+                <!-- EDIT (Admin Only) -->
+                {% if user.role == "Admin" %}
+                <a href="{% url 'inventory:resource_edit' resource.id %}" 
+                   class="btn btn-sm btn-warning">Edit</a>
+                {% endif %}
+
+                <!-- OPTIONAL: Manager/Admin Stock Update Button -->
+                {% if user.role == "Manager" or user.role == "Admin" %}
+                <a href="{% url 'inventory:resource_edit' resource.id %}" 
+                   class="btn btn-sm btn-info">Update Qty</a>
+                {% endif %}
+
+                <!-- DELETE (Admin Only) -->
+                {% if user.role == "Admin" %}
+                <a href="{% url 'inventory:resource_delete' resource.id %}" 
+                   class="btn btn-sm btn-danger">Delete</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
